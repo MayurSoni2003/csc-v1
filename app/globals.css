@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
-/* ── Design Tokens ─────────────────────────────────────── */
 :root {
-  --color-dark-bg: #1a1d23;
-  --color-dark-surface: #22252b;
-  --color-dark-elevated: #2c2f36;
-  --color-accent: #e8852e;
-  --color-accent-hover: #f09840;
+  --color-dark-bg: #222834;
+  --color-dark-surface: #2a3342;
+  --color-dark-elevated: #4d5969;
+  --color-accent: #d89a4a;
+  --color-accent-hover: #e0a75c;
   --color-text-primary: #f0f0f0;
-  --color-text-secondary: #9ca3af;
-  --color-border: #3a3d44;
+  --color-text-secondary: #586576;
+  --color-border: #4d5969;
 }
 
 @theme inline {
