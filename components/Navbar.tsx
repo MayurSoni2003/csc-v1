@@ -3,37 +3,37 @@
 import { useState } from "react";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#", active: true },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Tech Stack", href: "#tech-stack" },
-  { label: "Contact", href: "#contact" },
+  { label: "HOME", href: "#", active: true },
+  { label: "SOLUTIONS", href: "#solutions" },
+  { label: "TECH STACK", href: "#tech-stack" },
+  { label: "CONTACT", href: "#contact" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full bg-dark-bg/90 backdrop-blur-md">
+    <nav className="fixed top-0 left-0 z-50 w-full bg-dark-bg/90 backdrop-blur-md border-b border-border">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-3 text-lg font-bold tracking-wide text-text-primary">
-          <svg className="h-6 w-6 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+        <a href="#" className="flex items-center gap-3 text-lg font-bold tracking-widest text-text-primary uppercase">
+          <svg className="h-6 w-6 text-accent" viewBox="0 0 24 24" fill="currentColor">
              <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5l-10-5v3.5l10 5 10-5v-3.5l-10 5zm0 5l-10-5v3.5l10 5 10-5v-3.5l-10 5z" />
           </svg>
-          THE CORRECT STEPS
+          The Correct Steps
         </a>
 
-        <div className="flex items-center gap-8">
-          {/* Desktop links */}
-          <ul className="hidden items-center gap-8 md:flex">
+        {/* Desktop links */}
+        <div className="hidden items-center gap-10 md:flex">
+          <ul className="flex items-center gap-8">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className={`text-sm font-medium transition-colors duration-200 ${
+                  className={`text-sm tracking-wide transition-colors duration-200 ${
                     link.active
-                      ? "text-text-primary"
-                      : "text-text-secondary hover:text-text-primary"
+                      ? "text-accent border-b-2 border-accent pb-1"
+                      : "text-text-primary hover:text-accent"
                   }`}
                 >
                   {link.label}
@@ -41,13 +41,12 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-
-          {/* CTA Button */}
+          
           <a
             href="#contact"
-            className="hidden rounded-full bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:block"
+            className="text-sm tracking-wide text-text-primary hover:text-accent transition-colors duration-200"
           >
-            Consult an Expert
+            CONSULT AN EXPERT
           </a>
         </div>
 
@@ -87,10 +86,10 @@ export default function Navbar() {
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`text-sm font-medium ${
+                className={`text-sm tracking-wide ${
                   link.active
-                    ? "text-text-primary"
-                    : "text-text-secondary hover:text-text-primary"
+                    ? "text-accent"
+                    : "text-text-primary hover:text-accent"
                 }`}
               >
                 {link.label}
@@ -101,9 +100,9 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="inline-block rounded-full bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              className="mt-2 inline-block text-sm tracking-wide text-text-primary hover:text-accent"
             >
-              Consult an Expert
+              CONSULT AN EXPERT
             </a>
           </li>
         </ul>

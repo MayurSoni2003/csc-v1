@@ -7,65 +7,81 @@ const STATS = [
 
 export default function HeroSection() {
   return (
-    <section className="relative flex min-h-screen flex-col bg-dark-bg pt-32">
-      {/* Background gradient glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-dark-bg to-dark-bg" />
+    <section className="relative min-h-[90vh] overflow-hidden bg-dark-bg pt-20">
+      {/* Background radial gradient overlay similar to first image */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-dark-surface via-dark-bg to-dark-bg opacity-80" />
 
-      {/* Main Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 text-center">
-        {/* Tag */}
-        <div className="mb-8 flex items-center justify-center gap-2 rounded-full border border-blue-500/30 bg-blue-900/20 px-4 py-1.5 text-xs font-medium text-blue-400">
-          <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 14.5c0-1.38-1.5-2.5-3-2.5s-3 1.12-3 2.5 1.5 2.5 3 2.5 3-1.12 3-2.5z" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M18.8 9.5a7 7 0 10-13.6 0M12 4v4" />
-          </svg>
-          Problem Solving Robotics & Automation
+      {/* Grid Pattern */}
+      <div
+        className="absolute inset-0 opacity-[0.05]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(240,240,240,1) 1px, transparent 1px), linear-gradient(90deg, rgba(240,240,240,1) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      <div className="relative mx-auto flex max-w-7xl flex-col-reverse items-center gap-12 px-6 py-20 md:flex-row md:py-32">
+        {/* Text content (Left side) */}
+        <div className="flex-1 animate-fade-in-up">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-accent">
+            Problem Solving Robotics & Automation
+          </p>
+          <h1 className="mb-6 text-4xl font-extrabold uppercase leading-tight tracking-tight text-text-primary md:text-6xl">
+            Engineering Answers for
+            <br />
+            Industrial & Defense Issues
+          </h1>
+          <p className="mb-10 max-w-md text-lg leading-relaxed text-text-secondary md:text-xl">
+            We provide mission-critical robotics and automation solutions through advanced CAD, Crash & Impact dynamics, and biomechanical principles.
+          </p>
+
+          <div className="flex flex-wrap gap-4">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-sm border border-accent bg-accent/90 px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-dark-bg shadow-lg shadow-accent/20 transition-all duration-300 hover:bg-accent hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5"
+            >
+              Start Project
+            </a>
+            <a
+              href="#methodology"
+              className="inline-flex items-center gap-2 rounded-sm border border-text-secondary/50 px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-text-primary transition-all duration-300 hover:border-text-primary/70 hover:bg-white/5 hover:-translate-y-0.5"
+            >
+              Our Methodology
+            </a>
+          </div>
         </div>
 
-        {/* Headlines */}
-        <h1 className="mb-6 text-5xl font-extrabold leading-tight tracking-tight text-text-primary md:text-7xl">
-          Engineering Answers for
-          <br />
-          Industrial & Defense
-          <br />
-          Issues
-        </h1>
-
-        <p className="mx-auto mb-10 max-w-2xl text-lg text-text-secondary md:text-xl">
-          We provide mission-critical robotics and automation solutions through
-          advanced CAD, Crash & Impact dynamics, and biomechanical principles.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <a
-            href="#contact"
-            className="rounded-lg bg-blue-600 px-8 py-3.5 font-semibold text-white transition-all hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/25"
-          >
-            Start Project
-          </a>
-          <a
-            href="#methodology"
-            className="rounded-lg bg-dark-surface px-8 py-3.5 font-semibold text-text-primary transition-all hover:bg-dark-elevated"
-          >
-            Our Methodology
-          </a>
+        {/* Hero Image (Right side like Image 1) */}
+        <div className="relative flex flex-1 items-center justify-center">
+          <div className="relative h-[340px] w-full max-w-lg overflow-hidden rounded-md border border-border/50 bg-dark-surface/40 backdrop-blur-sm md:h-[480px]">
+            {/* Shimmer */}
+            <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/[0.03] to-transparent bg-[length:200%_100%]" />
+            <div className="flex h-full flex-col items-center justify-center gap-4 text-text-secondary/50">
+              <svg className="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+              </svg>
+              <span className="text-sm font-medium uppercase tracking-widest text-text-secondary/50">
+                Satellite / Robotics Concept
+              </span>
+            </div>
+            {/* Tech grid overlay styling */}
+            <div className="absolute right-0 top-0 h-32 w-32 border-b border-l border-white/10" />
+            <div className="absolute bottom-0 left-0 h-32 w-32 border-t border-r border-white/10" />
+          </div>
         </div>
       </div>
 
-      {/* Bottom Banner */}
-      <div className="relative z-10 w-full border-t border-border bg-dark-bg/50 px-6 py-12 backdrop-blur-sm">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-4 md:divide-x md:divide-border/50">
-            {STATS.map((stat, i) => (
-              <div
-                key={stat.label}
-                className="flex flex-col items-center justify-center text-center md:px-4"
-              >
-                <span className="mb-1 text-lg font-bold text-text-primary">
+      {/* Stats overlay at bottom similar to the original visual structure */}
+      <div className="relative z-10 w-full border-t border-border bg-dark-bg/40 px-6 py-8 backdrop-blur-sm">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:divide-x md:divide-border/50">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="flex flex-col items-center justify-center text-center">
+                <span className="mb-1 text-sm font-bold uppercase tracking-wider text-text-primary">
                   {stat.label}
                 </span>
-                <span className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
+                <span className="text-xs uppercase tracking-widest text-accent">
                   {stat.sub}
                 </span>
               </div>
