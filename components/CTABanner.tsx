@@ -31,7 +31,6 @@ export default function CTABanner() {
           </div>
           
           <div className="relative h-48 w-full max-w-sm rounded border border-border bg-dark-surface/50 p-6 md:h-auto">
-             <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/[0.04] to-transparent bg-[length:200%_100%]" />
              <div className="flex h-full flex-col justify-center text-center items-center opacity-40">
                 <svg className="h-10 w-10 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />

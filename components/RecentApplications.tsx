@@ -1,18 +1,23 @@
+import Image from "next/image";
+
 const IMPACTS = [
   {
     title: "Defense Infrastructure",
     description: "Validating structural integrity against crash scenarios.",
-    tag: "LEARN MORE"
+    tag: "LEARN MORE",
+    image: "/images/cfd.png"
   },
   {
     title: "Industrial Automation",
     description: "Custom end-effectors to solve throughput issues.",
-    tag: "LEARN MORE"
+    tag: "LEARN MORE",
+    image: "/images/vibe.png"
   },
   {
     title: "Mechanical Specs",
     description: "Flexure joints for next-generation robotic development.",
-    tag: "LEARN MORE"
+    tag: "LEARN MORE",
+    image: "/images/thermal.png"
   },
 ];
 
@@ -34,23 +39,28 @@ export default function RecentApplications() {
             key={app.title}
             className="group relative flex w-full flex-col overflow-hidden rounded-md border border-border bg-dark-surface/50 transition-all duration-300 hover:border-accent"
           >
-            {/* Image Placeholder */}
+            {/* Image */}
             <div className="relative h-32 w-full overflow-hidden border-b border-border bg-dark-elevated">
-              <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/[0.04] to-transparent bg-[length:200%_100%]" />
-              <div className="flex h-full items-center justify-center text-border">
-                <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
+              <Image
+                src={app.image}
+                alt={app.title}
+                fill
+                className="object-cover"
+              />
             </div>
 
             {/* Dark overlay bottom to match theme */}
             <div className="relative mt-auto bg-dark-surface px-4 py-4 pb-10 text-text-primary transition-colors group-hover:bg-dark-elevated min-h-[100px]">
               <h3 className="mb-2 text-xs font-bold uppercase tracking-wider">{app.title}</h3>
-              <p className="text-[10px] text-text-secondary line-clamp-2">{app.description}</p>
+              <p className="text-[10px] text-text-secondary line-clamp-2 group-hover:text-text-primary transition-colors">{app.description}</p>
               
-              <div className="absolute bottom-0 right-0 border-t border-l border-border bg-accent px-3 py-1.5 transition-colors hover:bg-accent-hover cursor-pointer">
-                <span className="text-[8px] font-bold uppercase tracking-wider text-dark-bg">{app.tag}</span>
+              <div className="absolute bottom-0 right-0 border-t border-l border-accent bg-gradient-to-br from-accent to-accent/80 px-3 py-1.5 transition-all duration-300 hover:from-accent hover:to-accent hover:shadow-lg hover:shadow-accent/50 cursor-pointer group/btn">
+                <span className="text-[8px] font-bold uppercase tracking-widest text-dark-bg flex items-center gap-1.5">
+                  {app.tag}
+                  <svg className="h-3 w-3 transition-transform group-hover/btn:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </span>
               </div>
             </div>
           </div>

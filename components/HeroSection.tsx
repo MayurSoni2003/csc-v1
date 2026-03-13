@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const STATS = [
   { label: "Robotics", sub: "PROBLEM SOLVED" },
   { label: "Automation", sub: "HIGH RELIABILITY" },
@@ -12,27 +14,34 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-dark-surface via-dark-bg to-dark-bg opacity-80" />
 
       {/* Grid Pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(240,240,240,1) 1px, transparent 1px), linear-gradient(90deg, rgba(240,240,240,1) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero.png"
+          alt="Satellite robotics concept"
+          fill
+          priority
+          className="object-cover brightness-110 contrast-110"
+        />
+        
+        {/* Left → Right readability gradient */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
 
-      <div className="relative mx-auto flex max-w-7xl flex-col-reverse items-center gap-12 px-6 py-20 md:flex-row md:py-32">
+        {/* Subtle vignette for cinematic effect */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6))]" />
+      </div>
+
+      <div className="relative mx-auto flex max-w-7xl flex-col-reverse items-center gap-12 px-6 py-20 md:flex-row md:py-0 mb-2">
         {/* Text content (Left side) */}
         <div className="flex-1 animate-fade-in-up">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-accent">
             Problem Solving Robotics & Automation
           </p>
           <h1 className="mb-6 text-4xl font-extrabold uppercase leading-tight tracking-tight text-text-primary md:text-6xl">
-            Engineering Answers for
+            Engineering <br /> Answers for
             <br />
-            Industrial & Defense Issues
+            Industrial & <br /> Defense Issues
           </h1>
-          <p className="mb-10 max-w-md text-lg leading-relaxed text-text-secondary md:text-xl">
+          <p className="mb-2.5 max-w-md text-lg leading-relaxed md:text-xl text-text-primary">
             We provide mission-critical robotics and automation solutions through advanced CAD, Crash & Impact dynamics, and biomechanical principles.
           </p>
 
@@ -49,25 +58,6 @@ export default function HeroSection() {
             >
               Our Methodology
             </a>
-          </div>
-        </div>
-
-        {/* Hero Image (Right side like Image 1) */}
-        <div className="relative flex flex-1 items-center justify-center">
-          <div className="relative h-[340px] w-full max-w-lg overflow-hidden rounded-md border border-border/50 bg-dark-surface/40 backdrop-blur-sm md:h-[480px]">
-            {/* Shimmer */}
-            <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/[0.03] to-transparent bg-[length:200%_100%]" />
-            <div className="flex h-full flex-col items-center justify-center gap-4 text-text-secondary/50">
-              <svg className="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
-              </svg>
-              <span className="text-sm font-medium uppercase tracking-widest text-text-secondary/50">
-                Satellite / Robotics Concept
-              </span>
-            </div>
-            {/* Tech grid overlay styling */}
-            <div className="absolute right-0 top-0 h-32 w-32 border-b border-l border-white/10" />
-            <div className="absolute bottom-0 left-0 h-32 w-32 border-t border-r border-white/10" />
           </div>
         </div>
       </div>

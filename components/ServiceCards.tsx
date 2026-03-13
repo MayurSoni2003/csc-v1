@@ -1,23 +1,29 @@
+import Image from "next/image";
+
 const SERVICES = [
   {
     title: "Problem-Solving Robotics",
     description: "Developing custom robotic solutions designed specifically to solve operational bottlenecks and technical hurdles in complex environments.",
-    items: ["Custom Kinematics", "Intelligent Actuation", "Operational Logic"]
+    items: ["Custom Kinematics", "Intelligent Actuation", "Operational Logic"],
+    image: "/images/light.png"
   },
   {
     title: "Automation Solutions",
     description: "Physics-based automation systems that enhance productivity and safety for industrial and defense sectors.",
-    items: ["System Integration", "Workflow Optimization", "Reliability Engineering"]
+    items: ["System Integration", "Workflow Optimization", "Reliability Engineering"],
+    image: "/images/vibe.png"
   },
   {
     title: "FEM & Structural Analysis",
     description: "Rigorous Finite Element Method application to ensure structural integrity under static and dynamic loading conditions.",
-    items: ["Linear/Non-linear Analysis", "Modal & Vibration", "Fatigue Life Prediction"]
+    items: ["Linear/Non-linear Analysis", "Modal & Vibration", "Fatigue Life Prediction"],
+    image: "/images/cfd.png"
   },
   {
     title: "Crash & Impact Simulation",
     description: "High-fidelity transient dynamic simulations for defense and industrial equipment survivability.",
-    items: ["Ballistic Simulation", "Energy Absorption", "Structural Deformation"]
+    items: ["Ballistic Simulation", "Energy Absorption", "Structural Deformation"],
+    image: "/images/thermal.png"
   },
 ];
 
@@ -26,8 +32,8 @@ export default function ServiceCards() {
     <section id="solutions" className="bg-dark-bg py-24 pb-12">
       <div className="mx-auto max-w-7xl px-6">
         
-        {/* Hidden internal heading just for semantic structure, design doesn't show one */}
-        <h2 className="sr-only">Core Automation & Robotic Solutions</h2>
+        {/* Visible section heading */}
+        <h2 className="mb-12 text-center text-2xl font-bold uppercase tracking-wide text-text-primary md:text-3xl">Core Automation & Robotic Solutions</h2>
 
         {/* 4-column cards grid exactly resembling Image 1 */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -39,12 +45,12 @@ export default function ServiceCards() {
             >
               {/* Top Image Placeholder */}
               <div className="relative mb-6 block h-40 w-full overflow-hidden border border-border bg-dark-surface transition-all duration-300 group-hover:border-accent">
-                <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/[0.04] to-transparent bg-[length:200%_100%]" />
-                <div className="flex h-full w-full items-center justify-center">
-                  <svg className="h-10 w-10 text-border" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                </div>
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  className="object-cover"
+                />
               </div>
 
               {/* Title & Description under image */}

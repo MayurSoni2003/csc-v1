@@ -16,7 +16,7 @@ export default function Home() {
         <ServiceCards />
 
         {/* Tech Stack + Engineering For Impact — side by side on desktop */}
-        <section className="bg-dark-bg py-24 pb-0">
+        <section className="bg-dark-bg py-8 pb-0">
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
               <Specializations />
