@@ -1,7 +1,9 @@
 export default function CTABanner() {
   return (
-    <section className="bg-dark-bg pb-20 pt-10">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="relative bg-gradient-to-r from-dark-bg via-dark-surface to-dark-bg pb-20 pt-10 overflow-hidden">
+      {/* Accent glow effect */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(216,154,74,0.1),transparent_70%)] pointer-events-none" />
+      <div className="mx-auto max-w-7xl px-6 relative z-10">
         {/* Line separator styling from Image 1 workflow area */}
         <div className="mb-12 h-px w-full bg-border" />
 

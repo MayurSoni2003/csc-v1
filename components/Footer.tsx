@@ -18,8 +18,9 @@ const FOOTER_LINKS = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-dark-bg">
-      <div className="mx-auto max-w-7xl px-6 py-16">
+    <footer className="relative border-t border-border bg-gradient-to-b from-dark-bg to-dark-surface overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(216,154,74,0.05),transparent_60%)] pointer-events-none" />
+      <div className="mx-auto max-w-7xl px-6 py-16 relative z-10">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           
           {/* Brand column */}

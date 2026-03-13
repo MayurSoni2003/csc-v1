@@ -29,8 +29,10 @@ const SERVICES = [
 
 export default function ServiceCards() {
   return (
-    <section id="solutions" className="bg-dark-bg py-24 pb-12">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="solutions" className="relative bg-gradient-to-b from-dark-bg via-dark-bg to-dark-surface py-24 pb-12 overflow-hidden">
+      {/* Subtle radial accent gradient overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(216,154,74,0.08),transparent_70%)] pointer-events-none" />
+      <div className="mx-auto max-w-7xl px-6 relative z-10">
         
         {/* Visible section heading */}
         <h2 className="mb-12 text-center text-2xl font-bold uppercase tracking-wide text-text-primary md:text-3xl">Core Automation & Robotic Solutions</h2>
